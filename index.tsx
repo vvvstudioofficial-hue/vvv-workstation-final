@@ -1,6 +1,7 @@
+'use client';
 
 import React, { useState, useMemo, useRef } from 'react';
-import { createRoot } from 'react-dom/client'; // ⭐ 중요: 화면에 그려주는 도구 가져오기
+import { createRoot } from 'react-dom/client';
 import { Download, Check, AlertCircle, Plus, Minus, ArrowRight, Info } from 'lucide-react';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
@@ -16,16 +17,16 @@ const FontStyles = () => (
   `}</style>
 );
 
+// 로고 URL (기존 유지)
 export const LOGO_URL = "https://lh3.googleusercontent.com/pw/AP1GczOEeLayklF0w0U1O2wy1VlXaVbcKoO-ct85nMJkBLyaW-ATKt9afv41rPhafwN6Icy-cB3StKnQKtVAZvme9-KXuTSiJG2WGKuv_ZyPRN6blq7wThllY4H9wCQWBgGBCzPWkVZ_zhFHjljWZkxJ_N9E=w1688-h1688-s-no-gm?authuser=0";
 
 // --- [2. Data Setup] ---
-// --- [2. Data Setup] ---
-// ✅ 수정됨: price(기업용)와 priceB2C(개인용)를 분리했습니다.
+// ✅ 디렉터님이 설정하신 B2B / B2C 가격이 적용되었습니다.
 const SERVICE_DATA = [
   { 
     id: 'S01', category: 'IDENTITY', categoryKr: '브랜드 아이덴티티', name: 'Standard Identity', nameKr: '로고 및 기초 가이드 시스템', 
     scope: 'Logo Design (3 Types), Color & Font System, Basic Guide', 
-    price: 4500000, priceB2C: 3500000 // 👈 개인용 가격 직접 입력
+    price: 4500000, priceB2C: 3500000 
   },
   { 
     id: 'S02', category: 'STRATEGY', categoryKr: '브랜드 전략', name: 'Brand Strategy Deck', nameKr: '시장 분석 및 전략 기획서', 
@@ -34,16 +35,16 @@ const SERVICE_DATA = [
   },
   { 
     id: 'S03', category: 'SPACE', categoryKr: '공간 경험', name: 'Spatial Experience', nameKr: '공간 컨셉 및 3D 렌더링', 
-    scope: 'Concept Moodboard, 3D Rendering (High-End), CMF Guide', 
+    scope: 'Concept Moodboard, 3D Rendering (High-End), Basic 100평기준 (이상 별도) ,CMF Guide', 
     price: 6000000, priceB2C: 5000000 
   },
   { 
     id: 'S04', category: 'PACKAGE', categoryKr: '패키지 디자인', name: 'Package Design System', nameKr: '지기구조 및 인쇄 감리', 
     scope: 'Dieline Structure, Material Selection, Print Supervision', 
-    price: 2500000, priceB2C: 1200000 
+    price: 2500000, priceB2C: 2000000 
   },
   { 
-    id: 'S05', category: 'DIGITAL', categoryKr: '디지털 에셋', name: 'Digital Presence Kit', nameKr: 'SNS 및 웹 템플릿', 
+    id: 'S05', category: 'DIGITAL', categoryKr: '디지털 에셋', name: 'Digital Presence Kit', nameKr: 'SNS 및 웹 템플릿 (1.per case) ', 
     scope: 'SNS Templates, Web Asset Elements, Motion Logo', 
     price: 1500000, priceB2C: 800000 
   },
@@ -103,7 +104,8 @@ const DirectingWorkstation = () => {
     selectedIds.forEach(id => {
       const item = SERVICE_DATA.find(i => i.id === id);
       if (item) {
-        const price = clientType === 'B2B' ? item.price : item.price * 0.4;
+        // ✅ [핵심 수정] 40% 계산식을 삭제하고, 위에서 입력한 priceB2C를 가져오도록 변경했습니다.
+        const price = clientType === 'B2B' ? item.price : item.priceB2C;
         baseTotal += price;
         items.push({ ...item, finalPrice: price });
       }
@@ -165,7 +167,7 @@ const DirectingWorkstation = () => {
             <div className="flex flex-wrap gap-6 items-center p-6 bg-white rounded-3xl border border-gray-100 shadow-sm">
               <div className="flex flex-col gap-1.5">
                 <span className="text-[10px] font-black uppercase tracking-widest text-zinc-400 font-eng">Client Type</span>
-                <span className="text-[10px] font-bold text-zinc-400">고객 유형</span>
+                <span className="text-[10px] font-bold text-zinc-400">고객 유형 (기업용/개인용) </span>
                 <div className="flex bg-zinc-100 p-1 rounded-full mt-1">
                   <button onClick={() => setClientType('B2B')} className={`px-4 py-1.5 rounded-full text-[11px] font-bold transition-all font-eng ${clientType === 'B2B' ? 'bg-black text-white shadow-md' : 'text-zinc-500'}`}>Corporate (B2B)</button>
                   <button onClick={() => setClientType('B1C')} className={`px-4 py-1.5 rounded-full text-[11px] font-bold transition-all font-eng ${clientType === 'B1C' ? 'bg-black text-white shadow-md' : 'text-zinc-500'}`}>Personal (B1C)</button>
@@ -174,7 +176,7 @@ const DirectingWorkstation = () => {
               <div className="w-[1px] h-12 bg-zinc-100 hidden md:block mx-2"></div>
               <div className="flex flex-col gap-1.5">
                 <span className="text-[10px] font-black uppercase tracking-widest text-zinc-400 font-eng">Timeline</span>
-                <span className="text-[10px] font-bold text-zinc-400">납기 옵션</span>
+                <span className="text-[10px] font-bold text-zinc-400">납기 옵션 (긴급 7일내)</span>
                 <button onClick={() => setIsRush(!isRush)} className={`mt-1 flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-bold border transition-all font-eng ${isRush ? 'bg-red-50 border-red-200 text-red-600' : 'bg-white border-zinc-200 text-zinc-500 hover:border-black hover:text-black'}`}>
                   {isRush && <AlertCircle size={12} />} Rush (+30%)
                 </button>
@@ -184,7 +186,8 @@ const DirectingWorkstation = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {SERVICE_DATA.map((item) => {
                 const isSelected = selectedIds.has(item.id);
-                const displayPrice = clientType === 'B2B' ? item.price : item.price * 0.4;
+                // ✅ [핵심 수정] 화면에 보여줄 때도 B2C 가격을 직접 가져옵니다.
+                const displayPrice = clientType === 'B2B' ? item.price : item.priceB2C;
                 return (
                   <div key={item.id} onClick={() => toggleItem(item.id)} className={`group relative p-8 rounded-[2rem] border cursor-pointer transition-all duration-300 ${isSelected ? 'bg-[#1A1A1A] border-[#1A1A1A] text-white shadow-xl translate-y-[-4px]' : 'bg-white border-gray-100 text-[#1A1A1A] hover:border-gray-300 hover:shadow-md'}`}>
                     <div className="flex justify-between items-start mb-4">
@@ -196,14 +199,11 @@ const DirectingWorkstation = () => {
                     </div>
                     <h3 className="text-xl font-bold tracking-tight mb-1 font-eng">{item.name}</h3>
                     <p className={`text-sm font-medium mb-3 ${isSelected ? 'text-zinc-300' : 'text-zinc-600'}`}>{item.nameKr}</p>
-                    
-                    {/* 브랜드 영문 정보 회색으로 작게 표현 - Express brand English info small and gray */}
                     <div className="mb-8">
                        <p className={`text-[10px] font-bold uppercase tracking-[0.1em] font-eng leading-relaxed ${isSelected ? 'text-zinc-500' : 'text-zinc-400'}`}>
                          {item.scope}
                        </p>
                     </div>
-
                     <div className="pt-6 border-t border-white/10 flex items-center justify-between font-eng">
                       <span className="text-lg font-black tracking-tight">₩ {formatCurrency(displayPrice)}</span>
                       <span className={`text-[10px] font-black uppercase tracking-widest ${isSelected ? 'text-zinc-500' : 'text-zinc-300'}`}>KRW / Unit</span>
@@ -335,7 +335,6 @@ const DirectingWorkstation = () => {
   );
 };
 
-// ⭐⭐⭐ 핵심: React를 화면에 렌더링하는 코드 ⭐⭐⭐
 const rootElement = document.getElementById('root');
 const root = createRoot(rootElement);
 
