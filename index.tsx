@@ -19,12 +19,34 @@ const FontStyles = () => (
 export const LOGO_URL = "https://lh3.googleusercontent.com/pw/AP1GczOEeLayklF0w0U1O2wy1VlXaVbcKoO-ct85nMJkBLyaW-ATKt9afv41rPhafwN6Icy-cB3StKnQKtVAZvme9-KXuTSiJG2WGKuv_ZyPRN6blq7wThllY4H9wCQWBgGBCzPWkVZ_zhFHjljWZkxJ_N9E=w1688-h1688-s-no-gm?authuser=0";
 
 // --- [2. Data Setup] ---
+// --- [2. Data Setup] ---
+// ✅ 수정됨: price(기업용)와 priceB2C(개인용)를 분리했습니다.
 const SERVICE_DATA = [
-  { id: 'S01', category: 'IDENTITY', categoryKr: '브랜드 아이덴티티', name: 'Standard Identity', nameKr: '로고 및 기초 가이드 시스템', scope: 'Logo Design (3 Types), Color & Font System, Basic Guide', price: 4500000 },
-  { id: 'S02', category: 'STRATEGY', categoryKr: '브랜드 전략', name: 'Brand Strategy Deck', nameKr: '시장 분석 및 전략 기획서', scope: 'Market Analysis, Persona, Essence Copywriting (KR/EN)', price: 3000000 },
-  { id: 'S03', category: 'SPACE', categoryKr: '공간 경험', name: 'Spatial Experience', nameKr: '공간 컨셉 및 3D 렌더링', scope: 'Concept Moodboard, 3D Rendering (High-End), CMF Guide', price: 6000000 },
-  { id: 'S04', category: 'PACKAGE', categoryKr: '패키지 디자인', name: 'Package Design System', nameKr: '지기구조 및 인쇄 감리', scope: 'Dieline Structure, Material Selection, Print Supervision', price: 2500000 },
-  { id: 'S05', category: 'DIGITAL', categoryKr: '디지털 에셋', name: 'Digital Presence Kit', nameKr: 'SNS 및 웹 템플릿', scope: 'SNS Templates, Web Asset Elements, Motion Logo', price: 1500000 },
+  { 
+    id: 'S01', category: 'IDENTITY', categoryKr: '브랜드 아이덴티티', name: 'Standard Identity', nameKr: '로고 및 기초 가이드 시스템', 
+    scope: 'Logo Design (3 Types), Color & Font System, Basic Guide', 
+    price: 4500000, priceB2C: 3500000 // 👈 개인용 가격 직접 입력
+  },
+  { 
+    id: 'S02', category: 'STRATEGY', categoryKr: '브랜드 전략', name: 'Brand Strategy Deck', nameKr: '시장 분석 및 전략 기획서', 
+    scope: 'Market Analysis, Persona, Essence Copywriting (KR/EN)', 
+    price: 3000000, priceB2C: 1500000 
+  },
+  { 
+    id: 'S03', category: 'SPACE', categoryKr: '공간 경험', name: 'Spatial Experience', nameKr: '공간 컨셉 및 3D 렌더링', 
+    scope: 'Concept Moodboard, 3D Rendering (High-End), CMF Guide', 
+    price: 6000000, priceB2C: 5000000 
+  },
+  { 
+    id: 'S04', category: 'PACKAGE', categoryKr: '패키지 디자인', name: 'Package Design System', nameKr: '지기구조 및 인쇄 감리', 
+    scope: 'Dieline Structure, Material Selection, Print Supervision', 
+    price: 2500000, priceB2C: 1200000 
+  },
+  { 
+    id: 'S05', category: 'DIGITAL', categoryKr: '디지털 에셋', name: 'Digital Presence Kit', nameKr: 'SNS 및 웹 템플릿', 
+    scope: 'SNS Templates, Web Asset Elements, Motion Logo', 
+    price: 1500000, priceB2C: 800000 
+  },
 ];
 
 // --- [3. Header Component] ---
